@@ -47,7 +47,7 @@ pub extern "system" fn Java_io_github_baynobu_salahlite_core_SalahCoreBridge_nat
     };
 
     let json = match calculate_prayer_times(&input) {
-        Ok(times) => serde_json::to_string(&times).unwrap_or_else(|e| error_json(e)),
+        Ok(times) => serde_json::to_string(&times).unwrap_or_else(error_json),
         Err(err) => error_json(err),
     };
     to_jstring(&env, json)
@@ -61,7 +61,7 @@ pub extern "system" fn Java_io_github_baynobu_salahlite_core_SalahCoreBridge_nat
     longitude: jdouble,
 ) -> jstring {
     let json = match calculate_qibla(latitude, longitude) {
-        Ok(info) => serde_json::to_string(&info).unwrap_or_else(|e| error_json(e)),
+        Ok(info) => serde_json::to_string(&info).unwrap_or_else(error_json),
         Err(err) => error_json(err),
     };
     to_jstring(&env, json)
@@ -91,7 +91,7 @@ pub extern "system" fn Java_io_github_baynobu_salahlite_core_SalahCoreBridge_nat
     let json = match calculate_prayer_times(&input)
         .and_then(|times| next_prayer_event(&times, current_minutes_of_day.max(0) as u32))
     {
-        Ok(event) => serde_json::to_string(&event).unwrap_or_else(|e| error_json(e)),
+        Ok(event) => serde_json::to_string(&event).unwrap_or_else(error_json),
         Err(err) => error_json(err),
     };
     to_jstring(&env, json)
