@@ -32,9 +32,11 @@ pub fn calculate_qibla(latitude: f64, longitude: f64) -> Result<QiblaInfo, Valid
 
     // Haversine distance
     let d_lat = lat2 - lat1;
-    let a = (d_lat / 2.0).sin().powi(2)
-        + lat1.cos() * lat2.cos() * (d_lon / 2.0).sin().powi(2);
-    let c = 2.0 * a.clamp(0.0, 1.0).sqrt().atan2((1.0 - a).clamp(0.0, 1.0).sqrt());
+    let a = (d_lat / 2.0).sin().powi(2) + lat1.cos() * lat2.cos() * (d_lon / 2.0).sin().powi(2);
+    let c = 2.0
+        * a.clamp(0.0, 1.0)
+            .sqrt()
+            .atan2((1.0 - a).clamp(0.0, 1.0).sqrt());
     let distance_km = EARTH_RADIUS_KM * c;
 
     Ok(QiblaInfo {
