@@ -30,6 +30,8 @@
 ## Phase 4: CI, Kualitas & Verifikasi Akhir
 - [x] Tambah GitHub Actions workflow `.github/workflows/ci.yml`
 - [x] Verifikasi lokal `cargo test` & build APK (`app-debug.apk` sudah diuji berjalan)
-- [x] Verifikasi `cargo fmt`, `cargo clippy`, dan build APK release (R8 minify)
+- [x] Verifikasi `cargo fmt`, `cargo clippy`, dan build APK release (R8 minify, `~2.10 MB`)
+- [x] Sign release APK (`salah-lite-v0.1.0.apk` siap rilis, keystore tersimpan di luar repo)
+- [x] Tambah panduan handoff `docs/HANDOFF.md` untuk sesi pengembangan berikutnya
 - [x] Push `main` (README bootstrap) dan `develop` (seluruh atomic commits) ke GitHub
-- [ ] Buka Pull Request dari `develop` ke `main` di GitHub (dilakukan pemilik repo)
+- [ ] Buka Pull Request dari `develop` ke `main` di GitHub & publish Release `v0.1.0` (dilakukan pemilik repo)
