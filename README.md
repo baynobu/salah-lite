@@ -33,13 +33,15 @@ salah-lite/
 - [Spesifikasi Perhitungan](docs/CALCULATION_SPEC.md)
 - [Keamanan & Hardening](docs/SECURITY.md)
 - [Daftar Tugas](docs/TASKS.md)
+- [Handoff Pengembangan Berikutnya](docs/HANDOFF.md)
 
 ## Build & Menjalankan
 
 ### Prasyarat
-- Rust (`rustup`, `cargo`, target `aarch64-linux-android` & `armv7-linux-androideabi`, `x86_64-linux-android`)
+- Rust (`rustup`, `cargo`, target `aarch64-linux-android`, `armv7-linux-androideabi`, `x86_64-linux-android`)
 - `cargo-ndk` (`cargo install cargo-ndk`)
-- JDK 17+ & Android SDK (Platform 35, NDK 28+)
+- JDK 17+ (atau JBR bawaan Android Studio) & Android SDK (Platform 35, NDK 28+)
+- *(Ukuran release APK ter-minify R8 + 3 ABI Rust: **~2.1 MB**)*
 
 ### 1. Uji Core Rust
 ```bash
